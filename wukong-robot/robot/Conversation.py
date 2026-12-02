@@ -165,17 +165,18 @@ class Conversation(object):
                 # 停止说话
                 self.player.stop()
             else:
+                # 没有命中技能，使用默认回复
+                msg = f"你刚才是说“{parsed}”吗，这个我不会呢，不好意思。"
+                self.say(msg, True, onCompleted=self.checkRestore)
                 # 没命中技能，使用机器人回复
-                if self.ai.SLUG == "openai":
-                    stream = self.ai.stream_chat(query)
-                    self.stream_say(stream, True, onCompleted=self.checkRestore)
-                    # msg = self.ai.chat(query, parsed)
-                    # self.say(msg, True, onCompleted=self.checkRestore)
-                else:
-                    msg = self.ai.chat(query, parsed)
-                    self.say(msg, True, onCompleted=self.checkRestore)
-                    # msg = "这个我还在学习中，不好意思。"
-                    # self.say(msg, True, onCompleted=self.checkRestore)
+                # if self.ai.SLUG == "openai":
+                #     stream = self.ai.stream_chat(query)
+                #     self.stream_say(stream, True, onCompleted=self.checkRestore)
+                #     # msg = self.ai.chat(query, parsed)
+                #     # self.say(msg, True, onCompleted=self.checkRestore)
+                # else:
+                #     msg = "这个我还在学习中，不好意思。"
+                #     self.say(msg, True, onCompleted=self.checkRestore)
         else:
             # 命中技能
             if lastImmersiveMode and lastImmersiveMode != self.matchPlugin:
